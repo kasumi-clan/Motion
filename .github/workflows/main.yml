@@ -8,6 +8,7 @@ jobs:
       - run: |
           if [ -f MotionBlur-v4-source.zip ]; then unzip -o MotionBlur-v4-source.zip && cp -r MotionBlur/. .; fi
           sed -i 's|mavenCentral()|maven("https://maven-central.storage-download.googleapis.com/maven2/"); mavenCentral()|g' settings.gradle.kts
+          sed -i 's|^import androidx.media3.transformer.\*|import androidx.activity.result.contract.ActivityResultContracts\nimport androidx.media3.transformer.Composition\nimport androidx.media3.transformer.*|' app/src/main/java/com/godly/motionblur/MainActivity.kt
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
